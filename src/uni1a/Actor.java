@@ -1,24 +1,27 @@
 package uni1a;
 
+import java.util.Objects;
+
 public class Actor {
     private String nombre;
     private int edad;
     private String nacionalidad;
 
-    // Constructor
     public Actor(String nombre, int edad, String nacionalidad) {
-        this.nombre = nombre;
-        this.edad = edad;
-        this.nacionalidad = nacionalidad;
+        setNombre(nombre);
+        setEdad(edad);
+        setNacionalidad(nacionalidad);
     }
 
-    // Getters y Setters
     public String getNombre() {
         return nombre;
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre del actor no puede estar vacío.");
+        }
+        this.nombre = nombre.trim();
     }
 
     public int getEdad() {
@@ -26,6 +29,9 @@ public class Actor {
     }
 
     public void setEdad(int edad) {
+        if (edad <= 0) {
+            throw new IllegalArgumentException("La edad del actor debe ser mayor que cero.");
+        }
         this.edad = edad;
     }
 
@@ -34,11 +40,36 @@ public class Actor {
     }
 
     public void setNacionalidad(String nacionalidad) {
-        this.nacionalidad = nacionalidad;
+        if (nacionalidad == null || nacionalidad.isBlank()) {
+            throw new IllegalArgumentException("La nacionalidad del actor no puede estar vacía.");
+        }
+        this.nacionalidad = nacionalidad.trim();
     }
 
-    // Método para mostrar detalles del actor
-    public void mostrarDetallesActor() {
-        System.out.println("Actor: " + nombre + " (" + edad + " años, " + nacionalidad + ")");
+    public String describir() {
+        return String.format("Actor: %s (%d años, %s)", nombre, edad, nacionalidad);
+    }
+
+    @Override
+    public String toString() {
+        return describir();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Actor otro)) {
+            return false;
+        }
+        return edad == otro.edad
+                && Objects.equals(nombre, otro.nombre)
+                && Objects.equals(nacionalidad, otro.nacionalidad);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre, edad, nacionalidad);
     }
 }

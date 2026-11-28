@@ -1,24 +1,24 @@
 package uni1a;
 
+import java.util.Objects;
+
 public class Investigador {
     private String nombre;
     private String especialidad;
     private String universidad;
 
-    // Constructor
     public Investigador(String nombre, String especialidad, String universidad) {
-        this.nombre = nombre;
-        this.especialidad = especialidad;
-        this.universidad = universidad;
+        setNombre(nombre);
+        setEspecialidad(especialidad);
+        setUniversidad(universidad);
     }
 
-    // Getters y Setters
     public String getNombre() {
         return nombre;
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        this.nombre = validarCampoNoVacio(nombre, "nombre");
     }
 
     public String getEspecialidad() {
@@ -26,7 +26,7 @@ public class Investigador {
     }
 
     public void setEspecialidad(String especialidad) {
-        this.especialidad = especialidad;
+        this.especialidad = validarCampoNoVacio(especialidad, "especialidad");
     }
 
     public String getUniversidad() {
@@ -34,11 +34,41 @@ public class Investigador {
     }
 
     public void setUniversidad(String universidad) {
-        this.universidad = universidad;
+        this.universidad = validarCampoNoVacio(universidad, "universidad");
     }
 
-    // Método para mostrar detalles
-    public void mostrarDetallesInvestigador() {
-        System.out.println("Investigador: " + nombre + " (Especialidad: " + especialidad + ", Univ: " + universidad + ")");
+    private String validarCampoNoVacio(String valor, String nombreCampo) {
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalArgumentException("El campo '" + nombreCampo + "' no puede estar vacío.");
+        }
+        return valor.trim();
+    }
+
+    public String describir() {
+        return String.format("Investigador: %s (Especialidad: %s, Univ: %s)",
+                nombre, especialidad, universidad);
+    }
+
+    @Override
+    public String toString() {
+        return describir();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Investigador otro)) {
+            return false;
+        }
+        return Objects.equals(nombre, otro.nombre)
+                && Objects.equals(especialidad, otro.especialidad)
+                && Objects.equals(universidad, otro.universidad);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre, especialidad, universidad);
     }
 }
